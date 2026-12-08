@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+
+background-size:cover;
+background-position:center;
+color:white;
+}
+
+.payment-box{
+background:white;
+color:black;
+padding:40px;
+width:400px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+background:#ff9900;
+border:none;
+cursor:pointer;
+color:white;
+border-radius:5px;
+}
+
+input{
+padding:10px;
+margin:10px;
+width:90%;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Payment Page</h1>
+
+<div class="payment-box">
+
+<h2>Select Payment Method</h2>
+
+<button onclick="showUPI()">UPI Payment</button>
+<button onclick="showCard()">Card Payment</button>
+
+<div id="paymentArea"></div>
+
+</div>
+
+<script>
+
+function showUPI(){
+
+document.getElementById("paymentArea").innerHTML = `
+
+<h3>Scan QR to Pay</h3>
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=demo@upi&pn=GearGuide&am=100">
+
+<p>UPI ID: demo@upi</p>
+
+<button onclick="paymentDone()">I Have Paid</button>
+
+`;
+
+}
+
+function showCard(){
+
+document.getElementById("paymentArea").innerHTML = `
+
+<h3>Enter Card Details</h3>
+
+<input placeholder="Card Number"><br>
+
+<input placeholder="Expiry Date"><br>
+
+<input placeholder="CVV"><br>
+
+<button onclick="paymentDone()">Pay Now</button>
+
+`;
+
+}
+
+function paymentDone(){
+
+localStorage.removeItem("cart");
+
+alert("Payment Successful!");
+
+window.location.href="index.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gear & Guide | Login</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+
+background-size:cover;
+background-position:center;
+color:white;
+}
+
+.container{
+background:white;
+color:black;
+padding:40px;
+width:350px;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+text-align:center;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:95%;
+padding:12px;
+margin-top:10px;
+background:#ff9900;
+border:none;
+color:white;
+font-size:16px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#e68a00;
+}
+
+.tabs{
+display:flex;
+justify-content:space-around;
+margin-bottom:20px;
+}
+
+.tab{
+cursor:pointer;
+font-weight:bold;
+}
+
+#msg{
+margin-top:15px;
+color:green;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="tabs">
+<span class="tab" onclick="showLogin()">Login</span>
+<span class="tab" onclick="showSignup()">Sign Up</span>
+</div>
+
+<div id="loginBox">
+
+<input type="email" id="email" placeholder="Email"><br>
+<input type="password" id="password" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<div id="signupBox" style="display:none">
+
+<input type="text" id="name" placeholder="Full Name"><br>
+<input type="email" id="signupEmail" placeholder="Email"><br>
+<input type="password" id="signupPassword" placeholder="Password"><br>
+
+<button onclick="signup()">Create Account</button>
+
+</div>
+
+<p id="msg"></p>
+
+</div>
+
+<script src="login.js"></script>
+
+<script>
+
+function showSignup(){
+document.getElementById("loginBox").style.display="none"
+document.getElementById("signupBox").style.display="block"
+}
+
+function showLogin(){
+document.getElementById("loginBox").style.display="block"
+document.getElementById("signupBox").style.display="none"
+}
+
+</script>
+
+</body>
+</html>
